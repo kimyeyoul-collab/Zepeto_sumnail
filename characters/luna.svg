@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+
+  <defs>
+    <radialGradient id="skin" cx="0.38" cy="0.28" r="0.85">
+      <stop offset="0" stop-color="#FFEEE0"/>
+      <stop offset="0.62" stop-color="#FFE6D2"/>
+      <stop offset="1" stop-color="#EFC1A4"/>
+    </radialGradient>
+    <linearGradient id="hood" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#DCD7FF"/>
+      <stop offset="0.55" stop-color="#B9B2EC"/>
+      <stop offset="1" stop-color="#9A93D2"/>
+    </linearGradient>
+    <linearGradient id="jacket" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#55638F"/>
+      <stop offset="0.6" stop-color="#384567"/>
+      <stop offset="1" stop-color="#27324D"/>
+    </linearGradient>
+    <linearGradient id="pants" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3A4358"/>
+      <stop offset="1" stop-color="#2A3145"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#E6E1FF"/>
+      <stop offset="0.55" stop-color="#BCB2EE"/>
+      <stop offset="1" stop-color="#9B8FD9"/>
+    </linearGradient>
+    <radialGradient id="eye" cx="0.4" cy="0.25" r="0.9">
+      <stop offset="0" stop-color="#FFD16B"/>
+      <stop offset="0.5" stop-color="#E39A28"/>
+      <stop offset="1" stop-color="#7A4A0C"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.75"/>
+      <stop offset="0.7" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <g>
+    <rect x="298" y="816" width="88" height="138" rx="42" fill="url(#pants)"/>
+    <rect x="414" y="816" width="88" height="138" rx="42" fill="url(#pants)"/>
+    <ellipse cx="342" cy="948" rx="60" ry="32" fill="#1D2331"/>
+    <ellipse cx="458" cy="948" rx="60" ry="32" fill="#1D2331"/>
+
+    <!-- coat -->
+    <rect x="236" y="560" width="328" height="312" rx="108" fill="url(#jacket)"/>
+    <rect x="236" y="560" width="328" height="312" rx="108" fill="none" stroke="#9AA8D8" stroke-opacity="0.4" stroke-width="4"/>
+    <path d="M400 574 L400 862" stroke="#1D2539" stroke-width="7" opacity="0.7"/>
+    <path d="M330 606 q 70 66 140 0 l 0 40 q -70 60 -140 0 z" fill="#E9EDF9" opacity="0.9"/>
+    <path d="M400 646 l -26 34 l 26 30 l 26 -30 z" fill="#C8A24A" opacity="0.95"/>
+    <ellipse cx="400" cy="694" rx="128" ry="52" fill="#FFFFFF" opacity="0.06"/>
+
+    <g transform="rotate(12 250 650)">
+      <rect x="160" y="612" width="84" height="214" rx="42" fill="url(#jacket)"/>
+      <ellipse cx="202" cy="820" rx="48" ry="44" fill="#FFE6D2"/>
+      <path d="M170 806 q 32 -18 64 0" stroke="#EFC1A4" stroke-width="3" fill="none" opacity="0.6"/>
+    </g>
+    <g transform="rotate(-12 550 650)">
+      <rect x="556" y="612" width="84" height="214" rx="42" fill="url(#jacket)"/>
+      <ellipse cx="598" cy="820" rx="48" ry="44" fill="#FFE6D2"/>
+      <path d="M566 806 q 32 -18 64 0" stroke="#EFC1A4" stroke-width="3" fill="none" opacity="0.6"/>
+    </g>
+
+    <!-- cat ears -->
+    <path d="M206 300 L 176 120 L 336 232 Z" fill="url(#hair)"/>
+    <path d="M232 282 L 216 176 L 306 244 Z" fill="#F7B8C6" opacity="0.9"/>
+    <path d="M594 300 L 624 120 L 464 232 Z" fill="url(#hair)"/>
+    <path d="M568 282 L 584 176 L 494 244 Z" fill="#F7B8C6" opacity="0.9"/>
+
+    <!-- hair back -->
+    <ellipse cx="400" cy="404" rx="244" ry="240" fill="url(#hair)"/>
+    <path d="M180 452 q -30 128 30 190 q -74 -34 -66 -170 z" fill="url(#hair)"/>
+    <path d="M620 452 q 30 128 -30 190 q 74 -34 66 -170 z" fill="url(#hair)"/>
+
+    <!-- face -->
+    <ellipse cx="400" cy="436" rx="192" ry="180" fill="url(#skin)"/>
+    <path d="M208 400 C 250 320 330 300 400 300 C 470 300 552 320 592 400 C 560 322 486 282 400 282 C 314 282 240 322 208 400 Z" fill="url(#hair)"/>
+    <path d="M262 356 q 46 40 30 108 q -52 -36 -60 -92 z" fill="url(#hair)"/>
+    <path d="M538 356 q -46 40 -30 108 q 52 -36 60 -92 z" fill="url(#hair)"/>
+
+    
+  <g>
+    <ellipse cx="328" cy="440" rx="27" ry="33" fill="url(#eye)"/>
+    <ellipse cx="472" cy="440" rx="27" ry="33" fill="url(#eye)"/>
+    <circle cx="320" cy="429" r="9" fill="#FFFFFF" opacity="0.92"/>
+    <circle cx="464" cy="429" r="9" fill="#FFFFFF" opacity="0.92"/>
+    <circle cx="337" cy="450" r="4.5" fill="#FFFFFF" opacity="0.55"/>
+    <circle cx="481" cy="450" r="4.5" fill="#FFFFFF" opacity="0.55"/>
+  </g>
+  <path d="M304 394 q 22 -14 44 -2" stroke="#7A4A0C" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.45"/>
+  <path d="M452 394 q 22 -14 44 -2" stroke="#7A4A0C" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.45"/>
+
+    
+  <ellipse cx="400" cy="486" rx="8" ry="6" fill="#E9A489" opacity="0.9"/>
+  <path d="M372 512 q 28 26 56 0" stroke="#C4715F" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <ellipse cx="292" cy="490" rx="34" ry="20" fill="#FF9E9E" opacity="0.38"/>
+  <ellipse cx="508" cy="490" rx="34" ry="20" fill="#FF9E9E" opacity="0.38"/>
+
+
+    <!-- whisker dots -->
+    <g fill="#D79A80" opacity="0.55">
+      <circle cx="286" cy="512" r="4"/><circle cx="306" cy="520" r="4"/>
+      <circle cx="514" cy="512" r="4"/><circle cx="494" cy="520" r="4"/>
+    </g>
+
+    <!-- collar -->
+    <path d="M320 606 q 80 44 160 0 l 0 34 q -80 40 -160 0 z" fill="#C8A24A" opacity="0.95"/>
+    <circle cx="400" cy="664" r="18" fill="#FFD86B"/>
+    <circle cx="394" cy="658" r="5" fill="#FFFFFF" opacity="0.8"/>
+
+    <ellipse cx="330" cy="300" rx="120" ry="80" fill="url(#glow)" opacity="0.45"/>
+  </g>
+</svg>
