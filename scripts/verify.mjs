@@ -5,6 +5,7 @@ import path from 'node:path';
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:3030';
 const OUT = process.env.OUT_DIR || '/workspace/downloads';
 const ADMIN_PIN = process.env.ADMIN_PIN || 'admin1234';
+const PREFIX = process.env.SHOT_PREFIX || 'zepeto-studio';
 
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -91,7 +92,7 @@ try {
 
   await page.waitForTimeout(1200);
   check('메인 타이틀 노출', (await page.locator('h1').innerText()).includes('월드 썸네일'));
-  await page.screenshot({ path: path.join(OUT, 'zepeto-studio-home-desktop.png') });
+  await page.screenshot({ path: path.join(OUT, `${PREFIX}-home-desktop.png`) });
 
   await page.getByTestId('start-button').click();
   await page.getByTestId('world-name').waitFor({ state: 'visible' });
@@ -140,7 +141,7 @@ try {
     if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 72 });
   });
   await page.waitForTimeout(700);
-  await page.screenshot({ path: path.join(OUT, 'zepeto-studio-step-desktop.png') });
+  await page.screenshot({ path: path.join(OUT, `${PREFIX}-step-desktop.png`) });
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.waitForTimeout(300);
   await page.getByTestId('next-step').click();
@@ -165,14 +166,14 @@ try {
   check('결과 카드 3개', articleCount === 3, `${articleCount}개`);
 
   await page.waitForTimeout(700);
-  await page.screenshot({ path: path.join(OUT, 'zepeto-studio-result-desktop.png') });
+  await page.screenshot({ path: path.join(OUT, `${PREFIX}-result-desktop.png`) });
 
   // 원본 PNG 저장
   const [download] = await Promise.all([
     page.waitForEvent('download'),
     page.getByTestId('download-1').click(),
   ]);
-  const savedPath = path.join(OUT, 'zepeto-studio-verify-download.png');
+  const savedPath = path.join(OUT, `${PREFIX}-verify-download.png`);
   await download.saveAs(savedPath);
   const size = pngSize(fs.readFileSync(savedPath));
   check(
@@ -226,7 +227,7 @@ try {
   const m = await openPage(mobile);
   const mp = m.page;
   await mp.waitForTimeout(1200);
-  await mp.screenshot({ path: path.join(OUT, 'zepeto-studio-home-mobile.png') });
+  await mp.screenshot({ path: path.join(OUT, `${PREFIX}-home-mobile.png`) });
 
   await mp.getByTestId('start-button').click();
   await mp.getByTestId('world-name').fill('별빛 무도회');
@@ -254,14 +255,14 @@ try {
   await mp.waitForTimeout(1500);
   await mp.evaluate(() => window.scrollBy(0, 340));
   await mp.waitForTimeout(500);
-  await mp.screenshot({ path: path.join(OUT, 'zepeto-studio-result-mobile.png') });
+  await mp.screenshot({ path: path.join(OUT, `${PREFIX}-result-mobile.png`) });
   check('모바일 결과 3종', (await mp.locator('article[data-testid^="result-"]').count()) === 3);
 
   const [mDownload] = await Promise.all([
     mp.waitForEvent('download'),
     mp.getByTestId('download-3').click(),
   ]);
-  const mPath = path.join(OUT, 'zepeto-studio-verify-mobile.png');
+  const mPath = path.join(OUT, `${PREFIX}-verify-mobile.png`);
   await mDownload.saveAs(mPath);
   const mSize = pngSize(fs.readFileSync(mPath));
   check('모바일 PNG 다운로드 1024×1024', mSize?.width === 1024 && mSize?.height === 1024, `${mSize?.width}×${mSize?.height}`);
@@ -272,7 +273,7 @@ try {
   const ap = admin.page;
   await ap.getByTestId('admin-pin').waitFor({ state: 'visible' });
   check('관리자 로그인 화면', await ap.getByText('데모 PIN: admin1234').isVisible());
-  await ap.screenshot({ path: path.join(OUT, 'zepeto-studio-admin-login.png') });
+  await ap.screenshot({ path: path.join(OUT, `${PREFIX}-admin-login.png`) });
 
   await ap.getByTestId('admin-pin').fill('wrong-pin');
   await ap.getByTestId('admin-login').click();
@@ -284,7 +285,7 @@ try {
   check('관리자 로그인 성공', true);
   check('기본 캐릭터 4종', (await ap.locator('[data-testid^="admin-char-delete-"]').count()) === 4);
   await ap.waitForTimeout(300);
-  await ap.screenshot({ path: path.join(OUT, 'zepeto-studio-admin.png') });
+  await ap.screenshot({ path: path.join(OUT, `${PREFIX}-admin.png`) });
 
   // 캐릭터 추가
   await ap.getByTestId('admin-char-name').fill('테스트 캐릭터');
@@ -369,5 +370,5 @@ try {
 
 const failed = checks.filter((c) => !c.ok);
 console.log(`\n${checks.length - failed.length}/${checks.length} checks passed`);
-fs.writeFileSync(path.join(OUT, 'zepeto-studio-verify-results.json'), JSON.stringify(checks, null, 2));
+fs.writeFileSync(path.join(OUT, `${PREFIX}-verify-results.json`), JSON.stringify(checks, null, 2));
 process.exit(failed.length ? 1 : 0);

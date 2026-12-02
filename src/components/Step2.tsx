@@ -154,7 +154,7 @@ export default function Step2({
             </div>
             <Badge tone="accent">
               <CheckIcon className="h-3 w-3" />
-              얼굴·눈·코·입·헤어 원형 보존
+              얼굴·눈·코·입·헤어·그림체 원형 보존
             </Badge>
           </div>
 
