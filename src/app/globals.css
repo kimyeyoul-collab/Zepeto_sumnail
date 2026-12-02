@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --page: #f6f7f9;
+  --line: #e6eaef;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--page);
+  color: #111821;
+  font-feature-settings: 'ss01' on, 'cv01' on;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #a6edca;
+  color: #0b0f14;
+}
+
+@layer components {
+  .page-wrap {
+    @apply mx-auto w-full max-w-[1200px] px-5 md:px-8;
+  }
+
+  .card {
+    @apply rounded-3xl border border-ink-100 bg-white;
+  }
+
+  .label {
+    @apply text-[13px] font-semibold tracking-tight text-ink-700;
+  }
+
+  .help {
+    @apply text-[12.5px] leading-relaxed text-ink-400;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-ink-200 bg-white px-3.5 py-2.5 text-[14px] text-ink-900 outline-none transition placeholder:text-ink-300 focus:border-ink-900 focus:ring-4 focus:ring-ink-900/5;
+  }
+
+  .textarea {
+    @apply input resize-none leading-relaxed;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-ink-100 bg-white px-2.5 py-1 text-[11.5px] font-medium text-ink-500;
+  }
+
+  .hairline {
+    @apply border-t border-ink-100;
+  }
+
+  .focus-ring {
+    @apply outline-none focus-visible:ring-4 focus-visible:ring-accent-500/25;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.grid-paper {
+  background-image: linear-gradient(to right, rgba(17, 24, 33, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 24, 33, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.checker {
+  background-image: linear-gradient(45deg, #eef1f5 25%, transparent 25%),
+    linear-gradient(-45deg, #eef1f5 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #eef1f5 75%),
+    linear-gradient(-45deg, transparent 75%, #eef1f5 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.pulse-soft {
+  animation: pulse-soft 1.6s ease-in-out infinite;
+}
